@@ -1,0 +1,26 @@
+{"time": "2026-12-20T14:04:54.285+00:00", "event": "API_STARTED", "port": 18080, "lease_seconds": 5.0}
+{"time": "2026-12-20T14:04:54.511+00:00", "event": "TASK_CREATED", "task_id": "2e5ca4e5-39b9-420f-a341-6a41cbf5b14d", "text": "check email", "duration": 0.5}
+{"time": "2026-12-20T14:04:54.541+00:00", "event": "LEASE_GRANTED", "task_id": "2e5ca4e5-39b9-420f-a341-6a41cbf5b14d", "worker": "A", "attempt": 1, "lease_id": "470f5acc-6b04-4c96-abc6-13715292ba59", "lease_seconds": 5.0}
+{"time": "2026-12-20T14:04:55.048+00:00", "event": "RESULT_WRITTEN", "task_id": "2e5ca4e5-39b9-420f-a341-6a41cbf5b14d", "worker": "A", "lease_id": "470f5acc-6b04-4c96-abc6-13715292ba59", "result": "CHECK EMAIL", "write_count": 1}
+{"time": "2026-12-20T14:04:55.120+00:00", "event": "TASK_CREATED", "task_id": "602b4106-da8d-4c9f-ba35-3197522bdb1b", "text": "prepare slides", "duration": 2}
+{"time": "2026-12-20T14:04:55.208+00:00", "event": "LEASE_GRANTED", "task_id": "602b4106-da8d-4c9f-ba35-3197522bdb1b", "worker": "A", "attempt": 1, "lease_id": "7ef4453d-25a6-44f8-b7a2-d650d36ecd87", "lease_seconds": 5.0}
+{"time": "2026-12-20T14:04:55.210+00:00", "event": "TASK_CREATED", "task_id": "865f0514-893e-452d-a662-e8eeeadfe47e", "text": "review notes", "duration": 2}
+{"time": "2026-12-20T14:04:55.242+00:00", "event": "LEASE_GRANTED", "task_id": "865f0514-893e-452d-a662-e8eeeadfe47e", "worker": "B", "attempt": 1, "lease_id": "5a30a33c-a2c9-4c27-a1b0-69f4e4dce1cd", "lease_seconds": 5.0}
+{"time": "2026-12-20T14:04:57.215+00:00", "event": "RESULT_WRITTEN", "task_id": "602b4106-da8d-4c9f-ba35-3197522bdb1b", "worker": "A", "lease_id": "7ef4453d-25a6-44f8-b7a2-d650d36ecd87", "result": "PREPARE SLIDES", "write_count": 1}
+{"time": "2026-12-20T14:04:57.251+00:00", "event": "RESULT_WRITTEN", "task_id": "865f0514-893e-452d-a662-e8eeeadfe47e", "worker": "B", "lease_id": "5a30a33c-a2c9-4c27-a1b0-69f4e4dce1cd", "result": "REVIEW NOTES", "write_count": 1}
+{"time": "2026-12-20T14:04:57.289+00:00", "event": "DUPLICATE_IGNORED", "task_id": "865f0514-893e-452d-a662-e8eeeadfe47e", "worker": "B"}
+{"time": "2026-12-20T14:04:57.290+00:00", "event": "RESULT_REJECTED", "task_id": "865f0514-893e-452d-a662-e8eeeadfe47e", "worker": "B", "reason": "already_completed"}
+{"time": "2026-12-20T14:04:57.295+00:00", "event": "TASK_CREATED", "task_id": "7e762a6a-aa2f-45d6-8ab2-a79024856833", "text": "slow task", "duration": 0.5}
+{"time": "2026-12-20T14:04:57.374+00:00", "event": "LEASE_GRANTED", "task_id": "7e762a6a-aa2f-45d6-8ab2-a79024856833", "worker": "A", "attempt": 1, "lease_id": "cde39606-915b-4c39-9c5d-b358f6d9e02b", "lease_seconds": 5.0}
+{"time": "2026-12-20T14:05:02.408+00:00", "event": "LEASE_EXPIRED", "task_id": "7e762a6a-aa2f-45d6-8ab2-a79024856833", "worker": "A", "attempt": 1}
+{"time": "2026-12-20T14:05:02.408+00:00", "event": "LEASE_GRANTED", "task_id": "7e762a6a-aa2f-45d6-8ab2-a79024856833", "worker": "B", "attempt": 2, "lease_id": "12506ffa-3bee-4b09-985c-9b1e6980d8a8", "lease_seconds": 5.0}
+{"time": "2026-12-20T14:05:02.917+00:00", "event": "RESULT_WRITTEN", "task_id": "7e762a6a-aa2f-45d6-8ab2-a79024856833", "worker": "B", "lease_id": "12506ffa-3bee-4b09-985c-9b1e6980d8a8", "result": "SLOW TASK", "write_count": 1}
+{"time": "2026-12-20T14:05:04.882+00:00", "event": "RESULT_REJECTED", "task_id": "7e762a6a-aa2f-45d6-8ab2-a79024856833", "worker": "A", "reason": "already_completed"}
+{"time": "2026-12-20T14:05:04.948+00:00", "event": "TASK_CREATED", "task_id": "d52fc8d3-5be4-43aa-a142-c7da3dfadcc0", "text": "recover stopped worker", "duration": 2}
+{"time": "2026-12-20T14:05:05.040+00:00", "event": "LEASE_GRANTED", "task_id": "d52fc8d3-5be4-43aa-a142-c7da3dfadcc0", "worker": "A", "attempt": 1, "lease_id": "27fa3784-5074-4961-9e94-489b10b3f990", "lease_seconds": 5.0}
+{"time": "2026-12-20T14:05:10.094+00:00", "event": "LEASE_EXPIRED", "task_id": "d52fc8d3-5be4-43aa-a142-c7da3dfadcc0", "worker": "A", "attempt": 1}
+{"time": "2026-12-20T14:05:10.096+00:00", "event": "LEASE_GRANTED", "task_id": "d52fc8d3-5be4-43aa-a142-c7da3dfadcc0", "worker": "B", "attempt": 2, "lease_id": "301e8e76-9bda-4035-a37d-a6efdd35e936", "lease_seconds": 5.0}
+{"time": "2026-12-20T14:05:12.103+00:00", "event": "RESULT_WRITTEN", "task_id": "d52fc8d3-5be4-43aa-a142-c7da3dfadcc0", "worker": "B", "lease_id": "301e8e76-9bda-4035-a37d-a6efdd35e936", "result": "RECOVER STOPPED WORKER", "write_count": 1}
+{"time": "2026-12-20T14:05:12.323+00:00", "event": "TASK_CREATED", "task_id": "1daae0b7-431c-4fec-a49e-fc929e253dd7", "text": "back to normal", "duration": 0.5}
+{"time": "2026-12-20T14:05:12.375+00:00", "event": "LEASE_GRANTED", "task_id": "1daae0b7-431c-4fec-a49e-fc929e253dd7", "worker": "A", "attempt": 1, "lease_id": "ce4d301d-7e07-4f18-97ea-fe9112c4f88b", "lease_seconds": 5.0}
+{"time": "2026-12-20T14:05:12.884+00:00", "event": "RESULT_WRITTEN", "task_id": "1daae0b7-431c-4fec-a49e-fc929e253dd7", "worker": "A", "lease_id": "ce4d301d-7e07-4f18-97ea-fe9112c4f88b", "result": "BACK TO NORMAL", "write_count": 1}

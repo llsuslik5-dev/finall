@@ -1,0 +1,4 @@
+{"time": "2026-12-20T14:05:12.219+00:00", "event": "WORKER_STARTED", "worker": "A", "port": 18081, "paused": true}
+{"time": "2026-12-20T14:05:12.324+00:00", "event": "CONTROL_UPDATED", "worker": "A", "paused": false}
+{"time": "2026-12-20T14:05:12.376+00:00", "event": "TASK_STARTED", "worker": "A", "task_id": "1daae0b7-431c-4fec-a49e-fc929e253dd7", "attempt": 1, "extra_delay": 0}
+{"time": "2026-12-20T14:05:12.885+00:00", "event": "COMPLETE_RESPONSE", "worker": "A", "task_id": "1daae0b7-431c-4fec-a49e-fc929e253dd7", "http": 201, "response": {"status": "stored", "record": {"task_id": "1daae0b7-431c-4fec-a49e-fc929e253dd7", "worker": "A", "lease_id": "ce4d301d-7e07-4f18-97ea-fe9112c4f88b", "result": "BACK TO NORMAL", "write_count": 1}}}

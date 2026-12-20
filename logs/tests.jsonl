@@ -1,0 +1,27 @@
+{"test": "T1", "event": "START", "expected": "One task processed and written once"}
+{"test": "T1", "event": "RESULT", "task": {"task_id": "2e5ca4e5-39b9-420f-a341-6a41cbf5b14d", "text": "check email", "duration": 0.5, "status": "completed", "worker": "A", "attempts": 1}, "record": {"task_id": "2e5ca4e5-39b9-420f-a341-6a41cbf5b14d", "worker": "A", "lease_id": "470f5acc-6b04-4c96-abc6-13715292ba59", "result": "CHECK EMAIL", "write_count": 1}}
+{"test": "T1", "event": "PASS", "actual": "A completed CHECK EMAIL; attempts=1, records=1"}
+{"test": "T2", "event": "START", "expected": "Two workers process different tasks concurrently"}
+{"test": "T2", "event": "PARALLEL", "a": {"task_id": "602b4106-da8d-4c9f-ba35-3197522bdb1b", "text": "prepare slides", "duration": 2, "status": "leased", "worker": "A", "attempts": 1}, "b": {"task_id": "865f0514-893e-452d-a662-e8eeeadfe47e", "text": "review notes", "duration": 2, "status": "leased", "worker": "B", "attempts": 1}}
+{"test": "T2", "event": "RESULT", "task": {"task_id": "602b4106-da8d-4c9f-ba35-3197522bdb1b", "text": "prepare slides", "duration": 2, "status": "completed", "worker": "A", "attempts": 1}, "record": {"task_id": "602b4106-da8d-4c9f-ba35-3197522bdb1b", "worker": "A", "lease_id": "7ef4453d-25a6-44f8-b7a2-d650d36ecd87", "result": "PREPARE SLIDES", "write_count": 1}}
+{"test": "T2", "event": "RESULT", "task": {"task_id": "865f0514-893e-452d-a662-e8eeeadfe47e", "text": "review notes", "duration": 2, "status": "completed", "worker": "B", "attempts": 1}, "record": {"task_id": "865f0514-893e-452d-a662-e8eeeadfe47e", "worker": "B", "lease_id": "5a30a33c-a2c9-4c27-a1b0-69f4e4dce1cd", "result": "REVIEW NOTES", "write_count": 1}}
+{"test": "T2", "event": "PASS", "actual": "A and B held different leases concurrently; both results stored once"}
+{"test": "T3", "event": "START", "expected": "Identical replay changes nothing; conflicting result rejected"}
+{"test": "T3", "event": "REPEATED_POST", "submission": {"task_id": "865f0514-893e-452d-a662-e8eeeadfe47e", "worker": "B", "lease_id": "5a30a33c-a2c9-4c27-a1b0-69f4e4dce1cd", "result": "REVIEW NOTES"}, "response": {"status": "duplicate", "record": {"task_id": "865f0514-893e-452d-a662-e8eeeadfe47e", "worker": "B", "lease_id": "5a30a33c-a2c9-4c27-a1b0-69f4e4dce1cd", "result": "REVIEW NOTES", "write_count": 1}}, "conflicting_response": {"error": "already_completed"}, "total_before": 3, "total_after": 3}
+{"test": "T3", "event": "PASS", "actual": "HTTP 200 duplicate; HTTP 409 for conflicting result; 3 total records unchanged"}
+{"test": "T4", "event": "START", "expected": "Expired lease is reassigned; late write rejected"}
+{"test": "T4", "event": "LEASED_A", "task": {"task_id": "7e762a6a-aa2f-45d6-8ab2-a79024856833", "text": "slow task", "duration": 0.5, "status": "leased", "worker": "A", "attempts": 1}}
+{"test": "T4", "event": "REASSIGNED", "task": {"task_id": "7e762a6a-aa2f-45d6-8ab2-a79024856833", "text": "slow task", "duration": 0.5, "status": "completed", "worker": "B", "attempts": 2}, "record": {"task_id": "7e762a6a-aa2f-45d6-8ab2-a79024856833", "worker": "B", "lease_id": "12506ffa-3bee-4b09-985c-9b1e6980d8a8", "result": "SLOW TASK", "write_count": 1}, "old_response": {"http": 409, "body": {"error": "already_completed"}}}
+{"test": "T4", "event": "PASS", "actual": "B completed attempt 2 after 5 s lease expiry; late A result rejected (409); one record"}
+{"test": "T5", "event": "START", "expected": "Stopped A loses lease; B completes task and writes once"}
+{"test": "T5", "event": "BEFORE_STOP", "task": {"task_id": "d52fc8d3-5be4-43aa-a142-c7da3dfadcc0", "text": "recover stopped worker", "duration": 2, "status": "leased", "worker": "A", "attempts": 1}}
+{"test": "T5", "event": "PROCESS_TERMINATED", "worker": "A"}
+{"test": "T5", "event": "HEALTH_FAILED", "error": "<urlopen error [Errno 61] Connection refused>"}
+{"test": "T5", "event": "REASSIGNED", "task": {"task_id": "d52fc8d3-5be4-43aa-a142-c7da3dfadcc0", "text": "recover stopped worker", "duration": 2, "status": "completed", "worker": "B", "attempts": 2}, "record": {"task_id": "d52fc8d3-5be4-43aa-a142-c7da3dfadcc0", "worker": "B", "lease_id": "301e8e76-9bda-4035-a37d-a6efdd35e936", "result": "RECOVER STOPPED WORKER", "write_count": 1}}
+{"test": "T5", "event": "PASS", "actual": "A process terminated and health failed; B completed attempt 2; one record"}
+{"test": "T6", "event": "START", "expected": "Restarted A processes a new task"}
+{"test": "T6", "event": "RECOVERED", "health": {"service": "worker", "worker": "A", "status": "ok"}, "task": {"task_id": "1daae0b7-431c-4fec-a49e-fc929e253dd7", "text": "back to normal", "duration": 0.5, "status": "completed", "worker": "A", "attempts": 1}, "record": {"task_id": "1daae0b7-431c-4fec-a49e-fc929e253dd7", "worker": "A", "lease_id": "ce4d301d-7e07-4f18-97ea-fe9112c4f88b", "result": "BACK TO NORMAL", "write_count": 1}}
+{"test": "T6", "event": "PASS", "actual": "Restarted A responds to health and completes a new task on attempt 1"}
+{"test": "T7", "event": "START", "expected": "Invalid and unknown requests return documented errors"}
+{"test": "T7", "event": "ERRORS", "invalid": {"error": "invalid_request", "detail": "text must have 1..500 characters"}, "unknown": {"error": "task_not_found"}}
+{"test": "T7", "event": "PASS", "actual": "Invalid task returned 400; unknown task and result returned 404"}

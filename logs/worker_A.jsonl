@@ -1,0 +1,15 @@
+{"time": "2026-12-20T14:04:54.388+00:00", "event": "WORKER_STARTED", "worker": "A", "port": 18081, "paused": true}
+{"time": "2026-12-20T14:04:54.512+00:00", "event": "CONTROL_UPDATED", "worker": "A", "paused": false}
+{"time": "2026-12-20T14:04:54.541+00:00", "event": "TASK_STARTED", "worker": "A", "task_id": "2e5ca4e5-39b9-420f-a341-6a41cbf5b14d", "attempt": 1, "extra_delay": 0}
+{"time": "2026-12-20T14:04:55.049+00:00", "event": "COMPLETE_RESPONSE", "worker": "A", "task_id": "2e5ca4e5-39b9-420f-a341-6a41cbf5b14d", "http": 201, "response": {"status": "stored", "record": {"task_id": "2e5ca4e5-39b9-420f-a341-6a41cbf5b14d", "worker": "A", "lease_id": "470f5acc-6b04-4c96-abc6-13715292ba59", "result": "CHECK EMAIL", "write_count": 1}}}
+{"time": "2026-12-20T14:04:55.118+00:00", "event": "CONTROL_UPDATED", "worker": "A", "paused": true}
+{"time": "2026-12-20T14:04:55.121+00:00", "event": "CONTROL_UPDATED", "worker": "A", "paused": false}
+{"time": "2026-12-20T14:04:55.209+00:00", "event": "TASK_STARTED", "worker": "A", "task_id": "602b4106-da8d-4c9f-ba35-3197522bdb1b", "attempt": 1, "extra_delay": 0}
+{"time": "2026-12-20T14:04:57.217+00:00", "event": "COMPLETE_RESPONSE", "worker": "A", "task_id": "602b4106-da8d-4c9f-ba35-3197522bdb1b", "http": 201, "response": {"status": "stored", "record": {"task_id": "602b4106-da8d-4c9f-ba35-3197522bdb1b", "worker": "A", "lease_id": "7ef4453d-25a6-44f8-b7a2-d650d36ecd87", "result": "PREPARE SLIDES", "write_count": 1}}}
+{"time": "2026-12-20T14:04:57.285+00:00", "event": "CONTROL_UPDATED", "worker": "A", "paused": true}
+{"time": "2026-12-20T14:04:57.293+00:00", "event": "CONTROL_UPDATED", "worker": "A", "extra_delay": 7, "paused": false}
+{"time": "2026-12-20T14:04:57.374+00:00", "event": "TASK_STARTED", "worker": "A", "task_id": "7e762a6a-aa2f-45d6-8ab2-a79024856833", "attempt": 1, "extra_delay": 7}
+{"time": "2026-12-20T14:05:04.883+00:00", "event": "COMPLETE_RESPONSE", "worker": "A", "task_id": "7e762a6a-aa2f-45d6-8ab2-a79024856833", "http": 409, "response": {"error": "already_completed"}}
+{"time": "2026-12-20T14:05:04.945+00:00", "event": "CONTROL_UPDATED", "worker": "A", "paused": true, "extra_delay": 0}
+{"time": "2026-12-20T14:05:04.949+00:00", "event": "CONTROL_UPDATED", "worker": "A", "paused": false}
+{"time": "2026-12-20T14:05:05.041+00:00", "event": "TASK_STARTED", "worker": "A", "task_id": "d52fc8d3-5be4-43aa-a142-c7da3dfadcc0", "attempt": 1, "extra_delay": 0}

@@ -1,0 +1,13 @@
+{"time": "2026-12-20T14:04:54.470+00:00", "event": "WORKER_STARTED", "worker": "B", "port": 18082, "paused": true}
+{"time": "2026-12-20T14:04:55.212+00:00", "event": "CONTROL_UPDATED", "worker": "B", "paused": false}
+{"time": "2026-12-20T14:04:55.243+00:00", "event": "TASK_STARTED", "worker": "B", "task_id": "865f0514-893e-452d-a662-e8eeeadfe47e", "attempt": 1, "extra_delay": 0}
+{"time": "2026-12-20T14:04:57.253+00:00", "event": "COMPLETE_RESPONSE", "worker": "B", "task_id": "865f0514-893e-452d-a662-e8eeeadfe47e", "http": 201, "response": {"status": "stored", "record": {"task_id": "865f0514-893e-452d-a662-e8eeeadfe47e", "worker": "B", "lease_id": "5a30a33c-a2c9-4c27-a1b0-69f4e4dce1cd", "result": "REVIEW NOTES", "write_count": 1}}}
+{"time": "2026-12-20T14:04:57.287+00:00", "event": "CONTROL_UPDATED", "worker": "B", "paused": true}
+{"time": "2026-12-20T14:04:57.382+00:00", "event": "CONTROL_UPDATED", "worker": "B", "paused": false}
+{"time": "2026-12-20T14:05:02.409+00:00", "event": "TASK_STARTED", "worker": "B", "task_id": "7e762a6a-aa2f-45d6-8ab2-a79024856833", "attempt": 2, "extra_delay": 0}
+{"time": "2026-12-20T14:05:02.917+00:00", "event": "COMPLETE_RESPONSE", "worker": "B", "task_id": "7e762a6a-aa2f-45d6-8ab2-a79024856833", "http": 201, "response": {"status": "stored", "record": {"task_id": "7e762a6a-aa2f-45d6-8ab2-a79024856833", "worker": "B", "lease_id": "12506ffa-3bee-4b09-985c-9b1e6980d8a8", "result": "SLOW TASK", "write_count": 1}}}
+{"time": "2026-12-20T14:05:04.946+00:00", "event": "CONTROL_UPDATED", "worker": "B", "paused": true}
+{"time": "2026-12-20T14:05:05.128+00:00", "event": "CONTROL_UPDATED", "worker": "B", "paused": false}
+{"time": "2026-12-20T14:05:10.097+00:00", "event": "TASK_STARTED", "worker": "B", "task_id": "d52fc8d3-5be4-43aa-a142-c7da3dfadcc0", "attempt": 2, "extra_delay": 0}
+{"time": "2026-12-20T14:05:12.104+00:00", "event": "COMPLETE_RESPONSE", "worker": "B", "task_id": "d52fc8d3-5be4-43aa-a142-c7da3dfadcc0", "http": 201, "response": {"status": "stored", "record": {"task_id": "d52fc8d3-5be4-43aa-a142-c7da3dfadcc0", "worker": "B", "lease_id": "301e8e76-9bda-4035-a37d-a6efdd35e936", "result": "RECOVER STOPPED WORKER", "write_count": 1}}}
+{"time": "2026-12-20T14:05:12.128+00:00", "event": "CONTROL_UPDATED", "worker": "B", "paused": true}
